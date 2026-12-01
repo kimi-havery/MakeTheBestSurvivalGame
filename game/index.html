@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emberfall Isle — a survival game</title>
+<style>
+  html, body { margin: 0; padding: 0; background: #101a14; height: 100%; overflow: hidden; }
+  #wrap { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; }
+  canvas { display: block; background: #1d2b1f; image-rendering: pixelated; }
+  #hint {
+    position: fixed; right: 12px; top: 10px; color: #d8e6cf; font: 13px/1.5 system-ui, sans-serif;
+    background: rgba(10, 20, 12, 0.55); padding: 8px 10px; border-radius: 8px; pointer-events: none;
+    max-width: 560px; text-align: right;
+  }
+  #hint b { color: #ffd97a; }
+</style>
+</head>
+<body>
+<div id="wrap"><canvas id="game" width="1280" height="800"></canvas></div>
+<div id="hint"><b>WASD</b> move &nbsp; <b>Mouse</b> gather / attack &nbsp; <b>1–4</b> tools &nbsp; <b>F</b> campfire &nbsp; <b>T</b> torch &nbsp; <b>R</b> spear &nbsp; <b>H</b> bandage &nbsp; <b>E</b> eat berry &nbsp; <b>G</b> feed fire &nbsp; <b>P</b> pause</div>
+<script>
+  // Fit the 1280x800 game canvas into the real viewport (headless and
+  // desktop windows differ in chrome height), keeping its aspect.
+  function fitCanvas() {
+    const c = document.getElementById('game');
+    const s = Math.min(window.innerWidth / 1280, window.innerHeight / 800);
+    c.style.width = Math.floor(1280 * s) + 'px';
+    c.style.height = Math.floor(800 * s) + 'px';
+  }
+  window.addEventListener('resize', fitCanvas);
+  fitCanvas();
+</script>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
